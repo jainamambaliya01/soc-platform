@@ -1,0 +1,48 @@
+# =========================================================
+# soc-platform .gitignore
+# Purpose: keep secrets, private data and generated files
+# out of version control.
+# =========================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Virtual environments (rebuilt from requirements.txt) ---
+.venv/
+venv/
+
+# --- Secrets and local configuration ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials
+*.tfvars
+!*.tfvars.example
+
+# --- Terraform state (can contain secrets and resource details) ---
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# --- Real/private security data (only sanitized samples are committed) ---
+private_data/
+*.evtx
+
+# --- OS and editor files ---
+.DS_Store
+Thumbs.db
+.vscode/
